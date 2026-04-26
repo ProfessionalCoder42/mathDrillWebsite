@@ -1,0 +1,36 @@
+.home {
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+  padding: 40px;
+  background: #778899;
+  min-height: 100vh;
+}
+
+h1 { font-size: 3rem; color: #333; }
+p { font-size: 1.2rem; color: #666; }
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.card {
+  width: 200px;
+  height: 200px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+  color: white;
+}
+
+.card:hover { transform: scale(1.1); }
+.add { background: #FF6B6B; }
+.multiply { background: #4ECDC4; }
+.fractions { background: #FFE66D; color: #333; }
+.algebra { background: #A78BFA; }
