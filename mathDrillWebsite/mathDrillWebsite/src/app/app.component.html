@@ -1,12 +1,43 @@
-<div class="home">
+<div class="home" *ngIf="selectedCategory === ''">
   <h1>🧮 Math Drills!</h1>
   <p>Choose a category to get started</p>
 
   <div class="categories">
-    <button class="card add">➕ Addition & Subtraction</button>
-    <button class="card multiply">✖️ Multiplication & Division</button>
-    <button class="card fractions">🍕 Fractions</button>
-    <button class="card algebra">🔢 Algebra</button>
+    <button class="card add" (click)="startAdditionSubtraction()">➕ Addition & Subtraction</button>
+    <button class="card multiply" (click)="startMultiplicationDivision()">✖️ Multiplication & Division</button>
+    <button class="card fractions" (click)="startFractions()">🍕 Fractions</button>
+    <button class="card algebra" (click)="startAlgebra()">🔢 Algebra</button>
   </div>
 </div>
+
+<div class="drill" *ngIf="selectedCategory !== '' && currentProblem">
+  <button class="back-link" (click)="goBack()">← Back to categories</button>
+
+  <div class="score-bar">
+    <span>Score: {{ score }}</span>
+    <span>Streak: {{ streak }} 🔥</span>
+  </div>
+
+  <div class="problem-card"
+       [class.correct]="feedback === 'correct'"
+       [class.incorrect]="feedback === 'incorrect'">
+    <h2>{{ currentProblem.question }}</h2>
+
+    <input
+      type="number"
+      [(ngModel)]="userAnswer"
+      (keyup.enter)="checkAnswer()"
+      placeholder="Your answer"
+      [disabled]="feedback !== null"
+    />
+
+    <button (click)="checkAnswer()" [disabled]="feedback !== null">Submit</button>
+
+    <p *ngIf="feedback === 'correct'" class="feedback correct-text">✅ Correct!</p>
+    <p *ngIf="feedback === 'incorrect'" class="feedback incorrect-text">
+      ❌ Not quite — the answer was {{ currentProblem.answer }}
+    </p>
+  </div>
+</div>
+
 <router-outlet></router-outlet>
